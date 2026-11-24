@@ -85,6 +85,7 @@ def test_referans_json(tmp_path):
     yol = tmp_path / "referans.json"
     referans_yaz(str(yol))
     d = json.loads(yol.read_text())
-    for k in ("p", "A", "B", "K_lqr", "K_place", "eig_A", "Q", "R", "kutuplar"):
+    for k in ("p", "A", "B", "K_lqr", "K_place", "eig_A", "Q", "R", "kutuplar",
+              "lqr_10_derece"):
         assert k in d
     assert np.allclose(np.array(d["A"]), A)

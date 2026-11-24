@@ -107,6 +107,9 @@ def referans_yaz(yol):
         K_place=kutup_yerlestir(A, B, KUTUPLAR).tolist(),
         eig_A=sorted(np.real(np.linalg.eigvals(A)).tolist()),
     )
+    # Simulink karsilastirmasi icin: LQR, 10 derece baslangic, 0.01 s ornekli
+    r = simule(p, durum_geri_besleme(d["K_lqr"]), [0, 0, np.deg2rad(10), 0], 5.0)
+    d["lqr_10_derece"] = dict(t=r["t"][::5].tolist(), theta=r["s"][::5, 2].tolist())
     with open(yol, "w") as f:
         json.dump(d, f, indent=2)
     return d
