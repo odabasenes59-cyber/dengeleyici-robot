@@ -36,7 +36,7 @@ disp('Dik (th=0) ozdegerleri:');     disp(e_dik.')
 disp('Sarkik (th=pi) ozdegerleri:'); disp(e_sarkik.')
 fprintf('Dik durumda pozitif ozdeger %.2f 1/s -> KARARSIZ (dusme zaman sabiti %.0f ms)\n', ...
         max(real(e_dik)), 1000/max(real(e_dik)));
-disp('Sarkik durumda ozdegerler sanal eksende -> kararli (surtunmesiz salinim)');
+disp('Sarkik durumda ozdegerler sanal eksende -> MARJINAL kararli (surtunmesiz sonsuz salinim; gercekte surtunme kokleri sola kaydirir)');
 
 %% 5) Kontrol edilebilirlik
 Co = ctrb(A, B);
