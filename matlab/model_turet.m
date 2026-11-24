@@ -8,8 +8,16 @@ if nargin < 3, th0 = 0; end
 bilgi = struct();
 
 if kullan_sembolik
-    syms x xd th thd xdd thdd tau real
-    syms M l Ib mw Iw r g positive
+    % Not: 'syms' yerine sym(): 'thd' Signal Processing Toolbox'ta bir
+    % fonksiyon adi (total harmonic distortion), syms onu golgeleyemiyor.
+    x = sym('x', 'real');     xd = sym('xd', 'real');
+    th = sym('th', 'real');   thd = sym('thd', 'real');
+    xdd = sym('xdd', 'real'); thdd = sym('thdd', 'real');
+    tau = sym('tau', 'real');
+    M = sym('M', 'positive');   l = sym('l', 'positive');
+    Ib = sym('Ib', 'positive'); mw = sym('mw', 'positive');
+    Iw = sym('Iw', 'positive'); r = sym('r', 'positive');
+    g = sym('g', 'positive');
     q = [x; th]; qd = [xd; thd]; qdd = [xdd; thdd];
 
     % 1) Kinetik enerji
