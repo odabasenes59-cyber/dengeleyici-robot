@@ -2,3 +2,11 @@ __pycache__/
 *.pyc
 python/cikti/
 .pytest_cache/
+# rapor derleme ara dosyalari ve eski uzun surum (yerelde kalir)
+docs/rapor/_rapor_tam.md
+docs/rapor/_referans.docx
+docs/rapor/*uzun*
+# Simulink uretilen dosyalar
+*.slxc
+slprj/
+matlab/kontrolcu.mat

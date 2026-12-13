@@ -1,0 +1,7 @@
+numpy
+scipy
+matplotlib
+sympy
+pytest
+mujoco>=3.0      # independent physics simulator (Section 9 of the report)
+pillow           # MuJoCo video labels
